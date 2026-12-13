@@ -1,0 +1,50 @@
+# Builds the site and uploads dist/ to Hostinger over FTP on every push to main
+# (including every save made in the CMS).
+#
+# One-time setup — GitHub repo → Settings → Secrets and variables → Actions → New repository secret:
+#   FTP_SERVER    e.g. ftp.michalpopowicz.com or the IP shown in Hostinger hPanel → Files → FTP Accounts
+#   FTP_USERNAME  e.g. u123456789.michalpopowicz.com
+#   FTP_PASSWORD  your FTP password
+# Optional repository *variable* (same page, "Variables" tab):
+#   FTP_SERVER_DIR  folder to upload into, default "public_html/" (must end with "/")
+
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      # Step-level `if:` can't read secrets directly, so expose whether FTP is configured.
+      FTP_CONFIGURED: ${{ secrets.FTP_SERVER != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload to Hostinger
+        if: env.FTP_CONFIGURED == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
+
+      - name: FTP not configured yet
+        if: env.FTP_CONFIGURED != 'true'
+        run: echo "::warning::Site built, but not uploaded — add the FTP_SERVER, FTP_USERNAME and FTP_PASSWORD secrets (see the top of this file)."
