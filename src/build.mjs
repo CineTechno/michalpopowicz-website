@@ -177,6 +177,7 @@ function layout({ title, description, url, body, bodyClass = '' }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="build" content="${esc((process.env.GITHUB_SHA || 'local').slice(0, 7))}">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(desc)}">
 ${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ''}
