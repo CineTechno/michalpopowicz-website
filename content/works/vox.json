@@ -4,6 +4,7 @@
   "service": "Motion Graphics",
   "description": "It's an intro I designed and animated from the provided assets. The animation was played at the beginning of each concert held in a series of events around Poland.",
   "video": "https://www.youtube.com/watch?v=5cmoO32UTMc",
+  "videoThumb": "https://i.ytimg.com/vi/5cmoO32UTMc/mqdefault.jpg",
   "thumbnail": "",
   "order": 260,
   "featured": false,

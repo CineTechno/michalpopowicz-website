@@ -4,6 +4,7 @@
   "service": "Business Video",
   "description": "Film promocyjny Chóru OIRP w Warszawie.",
   "video": "https://www.youtube.com/watch?v=KP6f47Dsvck",
+  "videoThumb": "https://i.ytimg.com/vi/KP6f47Dsvck/mqdefault.jpg",
   "thumbnail": "",
   "order": 90,
   "featured": true,

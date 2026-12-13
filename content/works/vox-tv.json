@@ -4,6 +4,7 @@
   "service": "3D Graphics",
   "description": "A 3D TV advert I created as part of Vox FM Radio rebrand. Made in Cinema 4D.",
   "video": "https://www.youtube.com/watch?v=oAkFR4GHG0Y",
+  "videoThumb": "https://i.ytimg.com/vi/oAkFR4GHG0Y/mqdefault.jpg",
   "thumbnail": "",
   "order": 270,
   "featured": false,

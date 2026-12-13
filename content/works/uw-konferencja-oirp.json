@@ -4,6 +4,7 @@
   "service": "",
   "description": "Konferencja OIRP w Warszawie na UW",
   "video": "https://www.youtube.com/watch?v=BDu9leXf6cU",
+  "videoThumb": "https://i.ytimg.com/vi/BDu9leXf6cU/mqdefault.jpg",
   "thumbnail": "",
   "order": 130,
   "featured": false,

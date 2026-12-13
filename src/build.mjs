@@ -54,8 +54,22 @@ function parseVideo(url = '') {
 
 const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 
+// Still frames for Vimeo videos (shown instantly while the player loads), fetched once per build.
+const vimeoPosters = new Map();
+async function loadVimeoPoster(url) {
+  const v = parseVideo(url);
+  if (v?.type !== 'vimeo' || vimeoPosters.has(v.id)) return;
+  try {
+    const res = await fetch(`https://vimeo.com/api/oembed.json?url=https://vimeo.com/${v.id}&width=1920`, { signal: AbortSignal.timeout(8000) });
+    vimeoPosters.set(v.id, res.ok ? (await res.json()).thumbnail_url || '' : '');
+  } catch {
+    vimeoPosters.set(v.id, ''); // offline build: no poster, the video still works
+  }
+}
+
 // Click-to-play video: shows a thumbnail, loads the player only when clicked.
-function videoPlayer(url, { thumbnail = '', title = '' } = {}) {
+// `sizes` tells the browser how wide the thumbnail is shown, so small cards get a small image.
+function videoPlayer(url, { thumbnail = '', title = '', sizes = '(max-width: 860px) 100vw, 50vw' } = {}) {
   const v = parseVideo(url);
   if (!v) return thumbnail ? `<img class="media-img" src="${esc(thumbnail)}" alt="${esc(title)}" loading="lazy">` : '';
   if (v.type === 'file') {
@@ -65,27 +79,33 @@ function videoPlayer(url, { thumbnail = '', title = '' } = {}) {
     v.type === 'youtube'
       ? `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&iv_load_policy=3`
       : `https://player.vimeo.com/video/${v.id}?autoplay=1`;
-  const thumb = thumbnail || (v.type === 'youtube' ? ytThumb(v.id) : '');
+  const thumb = thumbnail || (v.type === 'youtube' ? ytThumb(v.id) : vimeoPosters.get(v.id) || '');
   // maxresdefault doesn't exist for every video; YouTube then serves a 120px grey placeholder.
   const hq = v.type === 'youtube' ? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` : '';
-  const fallback = hq && !thumbnail ? ` onload="if(this.naturalWidth<=120)this.src='${hq}'" onerror="this.onerror=null;this.src='${hq}'"` : '';
-  return `<button type="button" class="lite-video" data-embed="${esc(embed)}" aria-label="Odtwórz wideo${title ? `: ${esc(title)}` : ''}">
-    ${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy"${fallback}>` : ''}
+  const auto = hq && !thumbnail;
+  const fallback = auto ? ` onload="if(this.naturalWidth<=120){this.srcset='';this.src='${hq}'}" onerror="this.onerror=null;this.srcset='';this.src='${hq}'"` : '';
+  const srcset = auto ? ` srcset="${hq} 480w, ${esc(thumb)} 1280w" sizes="${esc(sizes)}"` : '';
+  return `<button type="button" class="lite-video" data-embed="${esc(embed)}" data-host="${v.type}" aria-label="Odtwórz wideo${title ? `: ${esc(title)}` : ''}">
+    ${thumb ? `<img src="${esc(thumb)}"${srcset} alt="" loading="lazy" decoding="async"${fallback}>` : ''}
     <span class="play" aria-hidden="true"><svg viewBox="0 0 68 48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6c5.3 1.4 26.5 1.4 26.5 1.4s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#212121" fill-opacity=".85"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span>
   </button>`;
 }
 
-// Muted, looping background video (hero sections).
+// Muted, looping background video (hero sections / showreels).
+// A still frame is shown immediately; the player fades in once it is actually playing (see main.js).
 function backgroundVideo(url, image = '') {
   const v = parseVideo(url);
-  if (!v) return image ? `<img class="bg-media" src="${esc(image)}" alt="">` : '';
+  if (!v) return image ? `<img class="bg-media" src="${esc(image)}" alt="" fetchpriority="high">` : '';
+  const poster = image || (v.type === 'vimeo' ? vimeoPosters.get(v.id) : v.type === 'youtube' ? ytThumb(v.id) : '');
+  const posterImg = poster ? `<img class="bg-media bg-poster" src="${esc(poster)}" alt="" fetchpriority="high">` : '';
   if (v.type === 'vimeo') {
-    return `<iframe class="bg-media" src="https://player.vimeo.com/video/${v.id}?background=1&autoplay=1&loop=1&muted=1&autopause=0" allow="autoplay; fullscreen" title="Wideo w tle" loading="eager"></iframe>`;
+    return `${posterImg}<iframe class="bg-media bg-player" data-player="vimeo" src="https://player.vimeo.com/video/${v.id}?background=1&autoplay=1&loop=1&muted=1&autopause=0&dnt=1" allow="autoplay; fullscreen" title="Wideo w tle"></iframe>`;
   }
   if (v.type === 'youtube') {
-    return `<iframe class="bg-media" src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&loop=1&playlist=${v.id}&controls=0&rel=0&playsinline=1&modestbranding=1" allow="autoplay" title="Wideo w tle"></iframe>`;
+    return `${posterImg}<iframe class="bg-media bg-player" data-player="youtube" src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&loop=1&playlist=${v.id}&controls=0&rel=0&playsinline=1&modestbranding=1" allow="autoplay" title="Wideo w tle"></iframe>`;
   }
-  return `<video class="bg-media" src="${esc(v.src)}" ${image ? `poster="${esc(image)}"` : ''} autoplay muted loop playsinline></video>`;
+  // Self-hosted file: fastest option. The browser starts playing while it downloads.
+  return `<video class="bg-media" src="${esc(v.src)}" ${poster ? `poster="${esc(poster)}"` : ''} autoplay muted loop playsinline preload="auto"></video>`;
 }
 
 const arrowIcon = `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -189,6 +209,11 @@ ${settings.ogImage ? `<meta property="og:image" content="${esc((settings.siteUrl
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+${body.includes('player.vimeo.com') ? `<link rel="preconnect" href="https://player.vimeo.com">
+<link rel="preconnect" href="https://i.vimeocdn.com">
+<link rel="preconnect" href="https://f.vimeocdn.com">
+<link rel="preconnect" href="https://vod-adaptive-ak.vimeocdn.com">` : ''}
+${body.includes('i.ytimg.com') ? '<link rel="preconnect" href="https://i.ytimg.com">' : ''}
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <script src="/main.js" defer></script>
@@ -221,7 +246,7 @@ function worksGrid(list) {
         .map(
           (w) => `<article class="work-card">
             <h3 class="work-card-title"><a href="${workUrl(w)}">${esc(w.title)}</a></h3>
-            <div class="work-card-media">${videoPlayer(w.videoFile || w.video, { thumbnail: w.thumbnail, title: w.title })}</div>
+            <div class="work-card-media">${videoPlayer(w.videoFile || w.video, { thumbnail: w.thumbnail, title: w.title, sizes: `(max-width: 860px) 100vw, ${Math.round(100 / row.length)}vw` })}</div>
             <a class="work-card-link" href="${workUrl(w)}" aria-label="Zobacz projekt: ${esc(w.title)}">${arrowIcon}</a>
           </article>`
         )
@@ -241,7 +266,8 @@ function worksSection(title, list, extraClass = '') {
 const featuredWorks = () => works.filter((w) => w.featured);
 
 function hero(h, { split = true } = {}) {
-  const media = h.video || h.image ? `<div class="hero-media">${h.video ? backgroundVideo(h.video, h.image) : `<img src="${esc(h.image)}" alt="">`}</div>` : '';
+  const video = h.videoFile || h.video;
+  const media = video || h.image ? `<div class="hero-media">${video ? backgroundVideo(video, h.image) : `<img src="${esc(h.image)}" alt="">`}</div>` : '';
   const titleHtml = h.titleImage
     ? `<h1 class="display-l hero-title with-logo">${esc(h.title)} <img src="${esc(h.titleImage)}" alt="YouTube" height="52"></h1>`
     : `<h1 class="display-l hero-title">${esc(h.title)}</h1>`;
@@ -270,7 +296,7 @@ function featureCards(title, features, { alternateMedia = false } = {}) {
               <div class="feature-text">${md(f.text)}</div>
             </div>`;
             if (alternateMedia && f.video) {
-              const media = `<div class="feature-media">${videoPlayer(f.video, { title: f.title })}</div>`;
+              const media = `<div class="feature-media">${videoPlayer(f.video, { title: f.title, sizes: '(max-width: 860px) 100vw, 480px' })}</div>`;
               return `<div class="feature-pair${i % 2 ? ' reverse' : ''}">${card}${media}</div>`;
             }
             return card;
@@ -322,7 +348,7 @@ function clientsStrip() {
 function homePage() {
   const p = pages.home;
   const body = `
-  <section class="home-hero">${backgroundVideo(p.heroVideo, p.heroImage)}</section>
+  <section class="home-hero">${backgroundVideo(p.heroVideoFile || p.heroVideo, p.heroImage)}</section>
   <section class="section-red intro">
     <div class="container narrow">
       <h1 class="display-l">${esc(p.intro.title)}</h1>
@@ -430,7 +456,7 @@ function youtubePage() {
                 ${c.scopeTitle ? `<p>${esc(c.scopeTitle)}</p>` : ''}
                 ${bullets(c.items)}
               </div>
-              ${c.video ? `<div class="channel-video">${videoPlayer(c.video, { title: c.title })}</div>` : ''}
+              ${c.video ? `<div class="channel-video">${videoPlayer(c.video, { title: c.title, sizes: '(max-width: 860px) 100vw, 520px' })}</div>` : ''}
             </div>
             ${c.images?.length ? `<div class="channel-images cols-${Math.min(c.images.length, 4)}">${c.images.map((src) => `<img src="${esc(src)}" alt="" loading="lazy">`).join('')}</div>` : ''}
           </article>`
@@ -509,7 +535,7 @@ function workPage(w) {
           ${w.service ? `<div><p class="meta-label">${esc(labels.serviceLabel)}</p><p>${esc(w.service)}</p></div>` : ''}
         </div>
       </div>
-      <div class="work-video">${videoPlayer(w.videoFile || w.video, { thumbnail: w.thumbnail, title: w.title })}</div>
+      <div class="work-video">${videoPlayer(w.videoFile || w.video, { thumbnail: w.thumbnail, title: w.title, sizes: '100vw' })}</div>
       ${w.body ? `<div class="rich work-body">${md(w.body)}</div>` : ''}
       ${(w.gallery || []).length ? `<div class="work-gallery">${w.gallery.map((g) => `<img src="${esc(g)}" alt="" loading="lazy">`).join('')}</div>` : ''}
     </div>
@@ -551,6 +577,10 @@ function copyDir(src, dest) {
   if (!fs.existsSync(src)) return;
   fs.cpSync(src, dest, { recursive: true });
 }
+
+await Promise.all(
+  [pages.home.heroVideo, pages.wizerunek?.hero?.video, pages.motion?.hero?.video, pages.youtube?.hero?.video, ...works.map((w) => w.video)].map(loadVimeoPoster)
+);
 
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });

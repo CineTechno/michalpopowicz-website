@@ -4,7 +4,7 @@
     "title": "Kanał",
     "titleImage": "/uploads/youtube-logo.png",
     "video": "",
-    "image": "/uploads/youtube-hero.png",
+    "image": "/uploads/youtube-hero.webp",
     "text": "**Prowadzę kanały YouTube od A do Z:** tworzę koncept i formaty, projektuję mini‑studio (oświetlenie, ustawienia kamery, dźwięk), przygotowuję oprawę graficzną, montaż i SEO filmu, a także opisy, rozdziały i klikające miniatury. Daję gotowe scenariusze i workflow nagrań, dzięki czemu nagrywasz sprawnie i samodzielnie.",
     "bullets": []
   },
@@ -19,13 +19,13 @@
   "channels": [
     { "title": "Paweł Albrecht - 150 000+ subskrypcji", "scopeTitle": "Zakres działań:", "video": "https://www.youtube.com/watch?v=L9ICMrLedm0",
       "items": ["Budowa i konfiguracja studia (oświetlenie, dźwięk, tło, setup kamer)", "Realizacja wideo: plan zdjęciowy, nagrania, montaż, korekcja kolorów i dźwięku", "Współtworzenie konceptów odcinków i pisanie scenariuszy", "Projektowanie miniaturek (thumbnaili) i optymalizacja pod CTR", "Publikacja i dystrybucja treści na YouTube i social media", "Optymalizacja tytułów, opisów i tagów pod SEO oraz analiza wyników (YouTube Analytics)"],
-      "images": ["/uploads/albrecht-1.png", "/uploads/albrecht-2.png", "/uploads/albrecht-3.png", "/uploads/albrecht-4.png"] },
+      "images": ["/uploads/albrecht-1.webp", "/uploads/albrecht-2.webp", "/uploads/albrecht-3.png", "/uploads/albrecht-4.webp"] },
     { "title": "ESKA & Super Express", "scopeTitle": "Zakres działań:", "video": "https://www.youtube.com/watch?v=lKrs_xNESxM",
       "items": ["Oprawa graficzna ścian LED.", "Aranżacja rekwizytów", "Ustawienie światła i ujęć kamery.", "Projektowanie loga, wzoru miniatur, elementów motion design."],
-      "images": ["/uploads/eska-1.png", "/uploads/eska-2.png", "/uploads/eska-3.png"] },
+      "images": ["/uploads/eska-1.webp", "/uploads/eska-2.webp", "/uploads/eska-3.webp"] },
     { "title": "Okręgowa Izba Radców Prawnych w Warszawie", "scopeTitle": "Zakres działań:", "video": "https://www.youtube.com/watch?v=BNnEc7QmAP8",
       "items": ["Filmowanie i montaż", "Coaching przed kamerą", "Układanie scenariusza wypowiedzi", "Projekt elementów graficznych"],
-      "images": ["/uploads/oirp-1.png", "/uploads/oirp-2.png", "/uploads/oirp-3.png"] }
+      "images": ["/uploads/oirp-1.webp", "/uploads/oirp-2.webp", "/uploads/oirp-3.webp"] }
   ],
   "pricing": {
     "eyebrow": "Oferta",

@@ -4,6 +4,7 @@
   "service": "Business Video",
   "description": "Film z za kulis sesji zdjęciowej do nowej kolekcji bielizny Desert Angels w Dubaju.",
   "video": "https://www.youtube.com/watch?v=yPSm8CkUd1A",
+  "videoThumb": "https://i.ytimg.com/vi/yPSm8CkUd1A/mqdefault.jpg",
   "thumbnail": "",
   "order": 120,
   "featured": true,

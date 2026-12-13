@@ -4,6 +4,7 @@
   "service": "Motion Graphics",
   "description": "Product Launch video for Hostinger Agent bundle",
   "video": "https://www.youtube.com/watch?v=5z2BmX3fyn0",
+  "videoThumb": "https://i.ytimg.com/vi/5z2BmX3fyn0/mqdefault.jpg",
   "thumbnail": "",
   "order": 10,
   "featured": true,

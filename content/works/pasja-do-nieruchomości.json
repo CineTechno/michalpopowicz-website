@@ -4,6 +4,7 @@
   "service": "Business video",
   "description": "Film dla rodzinnej firmy nieruchomościowej. Byłem odpowiedzialny za koncepcję oraz produkcję.",
   "video": "https://www.youtube.com/watch?v=8AoN84H7c1M",
+  "videoThumb": "https://i.ytimg.com/vi/8AoN84H7c1M/mqdefault.jpg",
   "thumbnail": "",
   "order": 140,
   "featured": false,

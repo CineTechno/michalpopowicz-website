@@ -4,6 +4,7 @@
   "service": "Business Film",
   "description": "Film promocyjny dla firmy Ocean Nieruchomości. Stworzyłem wideo od konceptu po post-produkcje.",
   "video": "https://www.youtube.com/watch?v=F8Al4W9n_kI",
+  "videoThumb": "https://i.ytimg.com/vi/F8Al4W9n_kI/mqdefault.jpg",
   "thumbnail": "",
   "order": 100,
   "featured": true,

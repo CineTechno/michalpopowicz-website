@@ -66,10 +66,19 @@ Open `https://www.michalpopowicz.com/admin/` (or `https://<project>.pages.dev/ad
 | Add a new project/video | **Projects** → **New** → fill title, paste YouTube link, tick where it should appear → **Save** |
 | Change the order of projects | Edit the **Order** number (lower = earlier) |
 | Hide a project | Tick **Hidden (draft)**, or untick where it appears |
-| Change a hero video | **Pages** → page → **Hero** → **Video** (paste a YouTube/Vimeo link) |
+| Change a hero video / showreel | **Pages** → page → **Hero** → paste a YouTube/Vimeo link, or upload the `.mp4` (fastest) |
 | Replace a photo | Click the image field → upload a new one |
 | Change prices | **Pages** → Film wizerunkowy / YouTube → **Pricing** |
 | Phone, e-mail, menu, client logos | **Site settings** |
+
+**Fastest showreels:** a video uploaded as an `.mp4` file plays from your own server and starts
+almost instantly, while Vimeo/YouTube players take a few seconds to load. Download the original from
+Vimeo (Vimeo → video → Download) and upload it in the **…or upload the showreel file** field. On
+publish, GitHub automatically re-encodes it for the web (1080p, fast start), so the upload can be the
+original export (up to ~90 MB).
+
+In **Projects**, each project shows its video thumbnail (switch to the grid view for big
+thumbnails), and the preview panel next to the editor has a link that opens the video.
 
 Text fields support simple formatting: `**bold**`, `*italic*`, `[link](https://…)`, an empty line
 for a new paragraph, and lines starting with `- ` for bullet lists.

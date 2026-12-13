@@ -4,6 +4,7 @@
   "service": "Motion Graphics",
   "description": "AI Generated promo video for Reach product",
   "video": "https://www.youtube.com/watch?v=n9In2mRFHSg",
+  "videoThumb": "https://i.ytimg.com/vi/n9In2mRFHSg/mqdefault.jpg",
   "thumbnail": "",
   "order": 40,
   "featured": true,

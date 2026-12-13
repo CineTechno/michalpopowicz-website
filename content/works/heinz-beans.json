@@ -4,6 +4,7 @@
   "service": "3D Graphics",
   "description": "Fun, little social media content I created for Heinz Poland.",
   "video": "https://www.youtube.com/watch?v=HvbBEyarn0o",
+  "videoThumb": "https://i.ytimg.com/vi/HvbBEyarn0o/mqdefault.jpg",
   "thumbnail": "",
   "order": 280,
   "featured": false,

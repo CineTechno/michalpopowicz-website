@@ -4,6 +4,7 @@
   "service": "Wesele",
   "description": "Wesele Ani i Steve'a.",
   "video": "https://www.youtube.com/watch?v=YdGBLxgCQTY",
+  "videoThumb": "https://i.ytimg.com/vi/YdGBLxgCQTY/mqdefault.jpg",
   "thumbnail": "",
   "order": 180,
   "featured": false,

@@ -4,6 +4,7 @@
   "service": "Motion Graphics",
   "description": "Animacja świąteczna dla Pilsner Urquell.",
   "video": "https://www.youtube.com/watch?v=izFajbetepE",
+  "videoThumb": "https://i.ytimg.com/vi/izFajbetepE/mqdefault.jpg",
   "thumbnail": "",
   "order": 250,
   "featured": false,

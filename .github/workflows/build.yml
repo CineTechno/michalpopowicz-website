@@ -29,6 +29,16 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Uploaded showreel videos are re-encoded for fast streaming; encoded files are cached between runs.
+      - uses: actions/cache@v4
+        with:
+          path: .video-cache
+          key: video-cache-${{ hashFiles('public/uploads/**/*.mp4') }}
+          restore-keys: video-cache-
+
+      - name: Optimize videos
+        run: node src/optimize-videos.mjs
+
       - name: Publish to the deploy branch
         uses: peaceiris/actions-gh-pages@v4
         with:

@@ -21,18 +21,33 @@ logo:
 media_folder: public/uploads
 public_folder: /uploads
 
+media_libraries:
+  default:
+    config:
+      # GitHub refuses files over 100 MB
+      max_file_size: 95000000
+      slugify_filename: true
+      # Photos are resized and converted to WebP on upload, so the site stays fast.
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 2400
+
 slug:
   encoding: ascii
   clean_accents: true
 
 # ---------- reusable field groups ----------
 x-video-hint: &videoHint "Paste a YouTube or Vimeo link (e.g. https://www.youtube.com/watch?v=…) or a link to an .mp4 file."
+x-file-hint: &fileHint "Overrides the link above. A video hosted on this site starts much faster than Vimeo/YouTube. Upload a 1080p .mp4 under ~90 MB — it is compressed automatically when the site is published."
 x-md-hint: &mdHint "Formatting: **bold**, *italic*, [link](https://…). Leave an empty line between paragraphs. Lines starting with “- ” become a bullet list."
 
 x-hero: &hero
   - { name: title, label: Title, widget: string }
   - { name: video, label: Video (right side / background), widget: string, required: false, hint: *videoHint }
-  - { name: image, label: Image (used when there is no video), widget: image, required: false }
+  - { name: videoFile, label: …or upload the video file (.mp4) — fastest, widget: file, required: false, hint: *fileHint }
+  - { name: image, label: Image (shown instantly while the video loads), widget: image, required: false, hint: "Optional. Without it, the video's own still frame is used." }
   - { name: text, label: Text, widget: text, hint: *mdHint }
   - { name: bullets, label: Bullet points, widget: list, required: false }
 
@@ -84,15 +99,18 @@ collections:
     delete: true
     identifier_field: title
     slug: "{{title}}"
-    summary: "{{title}} · {{client}}"
+    summary: "{{title}} — {{client | default('no client')}}"
+    # Thumbnail in the Projects list: the custom thumbnail if set, otherwise the video's own thumbnail.
+    thumbnail: [thumbnail, videoThumb]
     sortable_fields: { fields: [order, title], default: { field: order, direction: ascending } }
-    editor: { preview: false }
+    editor: { preview: true }
     fields:
       - { name: title, label: Title, widget: string }
       - { name: client, label: Client, widget: string, required: false }
       - { name: service, label: Service, widget: string, required: false }
       - { name: description, label: Short description, widget: text, hint: *mdHint }
-      - { name: video, label: Video link, widget: string, required: false, hint: *videoHint }
+      - { name: video, label: Video link, widget: string, type: url, required: false, hint: *videoHint }
+      - { name: videoThumb, label: Video preview (automatic), widget: compute, value: "{{fields.video | videoThumbnail}}", hint: "Filled in automatically from the video link. Used as the thumbnail in the Projects list." }
       - { name: videoFile, label: …or upload a video file (.mp4), widget: file, required: false, hint: "Overrides the link above. Keep files small (under ~50 MB) — YouTube/Vimeo links are better for long videos." }
       - { name: thumbnail, label: Custom thumbnail, widget: image, required: false, hint: "Optional. By default the YouTube thumbnail is used." }
       - { name: order, label: Order, widget: number, value_type: int, default: 500, hint: "Lower numbers appear first (10, 20, 30…)." }
@@ -113,8 +131,9 @@ collections:
         file: content/pages/home.json
         fields:
           - { name: seoTitle, label: Browser tab title (optional), widget: string, required: false }
-          - { name: heroVideo, label: Top background video, widget: string, required: false, hint: *videoHint }
-          - { name: heroImage, label: Top image (used if no video), widget: image, required: false }
+          - { name: heroVideo, label: Top background video (showreel), widget: string, required: false, hint: *videoHint }
+          - { name: heroVideoFile, label: …or upload the showreel file (.mp4) — fastest, widget: file, required: false, hint: *fileHint }
+          - { name: heroImage, label: Top image (shown instantly while the video loads), widget: image, required: false, hint: "Optional. Without it, the video's own still frame is used." }
           - label: Intro
             name: intro
             widget: object
@@ -202,7 +221,8 @@ collections:
               - { name: title, label: Title, widget: string }
               - { name: titleImage, label: Logo next to title, widget: image, required: false }
               - { name: video, label: Video, widget: string, required: false, hint: *videoHint }
-              - { name: image, label: Image (used when there is no video), widget: image, required: false }
+              - { name: videoFile, label: …or upload the video file (.mp4) — fastest, widget: file, required: false, hint: *fileHint }
+              - { name: image, label: Image (shown instantly while the video loads), widget: image, required: false }
               - { name: text, label: Text, widget: text, hint: *mdHint }
               - { name: bullets, label: Bullet points, widget: list, required: false }
           - { name: featuresTitle, label: Feature cards title, widget: string }

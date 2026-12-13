@@ -4,6 +4,7 @@
   "service": "Cinematography",
   "description": "A Christmas advert I camera operated for Ravenscar Production in Dubai.",
   "video": "https://www.youtube.com/watch?v=hcSNKj_5iw0",
+  "videoThumb": "https://i.ytimg.com/vi/hcSNKj_5iw0/mqdefault.jpg",
   "thumbnail": "",
   "order": 150,
   "featured": false,

@@ -4,6 +4,7 @@
   "service": "Business video",
   "description": "Podcast dla znanego polskiego dietetyka - nakręcony i zmontowany.",
   "video": "https://www.youtube.com/watch?v=Mc7VjwalDRI",
+  "videoThumb": "https://i.ytimg.com/vi/Mc7VjwalDRI/mqdefault.jpg",
   "thumbnail": "",
   "order": 110,
   "featured": true,

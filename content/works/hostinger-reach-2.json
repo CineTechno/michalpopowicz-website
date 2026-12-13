@@ -4,6 +4,7 @@
   "service": "Motion Graphics",
   "description": "Product Launch Video for Hostinger",
   "video": "https://www.youtube.com/watch?v=m-JTFdlO0T8",
+  "videoThumb": "https://i.ytimg.com/vi/m-JTFdlO0T8/mqdefault.jpg",
   "thumbnail": "",
   "order": 20,
   "featured": true,

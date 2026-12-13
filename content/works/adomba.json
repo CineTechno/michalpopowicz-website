@@ -4,6 +4,7 @@
   "service": "Narrative Short",
   "description": "A narrative short I wrote, shot and directed.",
   "video": "https://www.youtube.com/watch?v=Szu1a_ZWrwY",
+  "videoThumb": "https://i.ytimg.com/vi/Szu1a_ZWrwY/mqdefault.jpg",
   "thumbnail": "",
   "order": 190,
   "featured": false,

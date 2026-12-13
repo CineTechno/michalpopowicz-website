@@ -4,6 +4,7 @@
   "service": "Motion Graphics",
   "description": "Film prezentujący nowy wygląd produktów marki Captain Jack.",
   "video": "https://www.youtube.com/watch?v=_DOuH8A_2lQ",
+  "videoThumb": "https://i.ytimg.com/vi/_DOuH8A_2lQ/mqdefault.jpg",
   "thumbnail": "",
   "order": 210,
   "featured": false,

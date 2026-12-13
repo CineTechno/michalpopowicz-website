@@ -4,6 +4,7 @@
   "service": "",
   "description": "Film promocyjny dla firmy szkoleniowej",
   "video": "https://www.youtube.com/watch?v=schx7xS--Jg",
+  "videoThumb": "https://i.ytimg.com/vi/schx7xS--Jg/mqdefault.jpg",
   "thumbnail": "",
   "order": 160,
   "featured": false,
