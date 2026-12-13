@@ -8,10 +8,12 @@ RedirectMatch 404 /\.git
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  # Always use HTTPS
+  # Always use HTTPS (except SSL certificate validation requests)
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
   # michalpopowicz.com -> www.michalpopowicz.com (same address as the old Framer site)
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
   RewriteCond %{HTTP_HOST} ^michalpopowicz\.com$ [NC]
   RewriteRule ^ https://www.michalpopowicz.com%{REQUEST_URI} [L,R=301]
 </IfModule>
