@@ -3,6 +3,9 @@
 ErrorDocument 404 /404.html
 Options -Indexes
 
+# Never serve Git metadata (the site is deployed from a Git branch)
+RedirectMatch 404 /\.git
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   # Always use HTTPS
