@@ -23,43 +23,27 @@ src/
 ```
 
 When you click **Save** in the CMS, it commits the change to GitHub. A GitHub Action
-(`.github/workflows/deploy-hostinger.yml`) then runs `npm run build` and uploads the result to
-Hostinger over FTP. The change is live about a minute later.
+(`.github/workflows/build.yml`) runs `npm run build` and publishes the finished site to the
+**`deploy`** branch. Hostinger is connected to that branch and pulls each new version automatically,
+so the change is live about a minute later.
 
 Videos are YouTube or Vimeo links (recommended: free, fast, no storage limits). You can also upload
 small `.mp4` files directly.
 
-## 1. Put the site online (Hostinger)
+## 1. Hosting (Hostinger)
 
-Works with any Hostinger web hosting plan (Premium, Business, Cloud).
+The site runs on Hostinger web hosting, with Git auto-deployment from the `deploy` branch of this
+repository (hPanel → website → **Advanced → Git**).
 
-1. **Add the domain in Hostinger:** hPanel → **Websites** → **Add website** → **Empty PHP/HTML website**
-   (no WordPress or Website Builder) → `michalpopowicz.com`.
-2. **Get the FTP details:** hPanel → your website → **Files → FTP Accounts**. Note the **FTP IP /
-   hostname**, the **username**, and set or reset the **password**.
-3. **Give them to GitHub:** in this repository → **Settings → Secrets and variables → Actions → New
-   repository secret**. Add three secrets:
-   - `FTP_SERVER`: the FTP hostname or IP
-   - `FTP_USERNAME`: the FTP username
-   - `FTP_PASSWORD`: the FTP password
-4. **Deploy:** in this repository go to **Actions → Deploy to Hostinger → Run workflow**. Wait for
-   the green tick, then check the site on Hostinger's temporary/preview address or your domain.
-5. **Point the domain at Hostinger:** if the domain is registered elsewhere, change its nameservers
-   to Hostinger's (`ns1.dns-parking.com`, `ns2.dns-parking.com`; hPanel shows the exact values), or
-   set the A record to the IP shown in hPanel. Remove the old records that point to Framer.
-   Then enable **SSL** in hPanel → **Security → SSL** (free).
-6. Once the new site is live on your domain, cancel the Framer subscription.
-
-Notes:
-
-- The files are uploaded into `public_html/`. If Hostinger tells you to upload elsewhere, add a
-  repository **variable** (Settings → Secrets and variables → Actions → *Variables*)
-  `FTP_SERVER_DIR` with that folder, ending in `/`.
-- `public/.htaccess` forces HTTPS, redirects `michalpopowicz.com` to `www.michalpopowicz.com` (like
-  the old site), sets the 404 page and enables caching. If you prefer the address without `www`,
-  change those lines and `siteUrl` in **Site settings**.
-- Don't edit files directly in Hostinger's File Manager: the next deploy overwrites them. Change
+- Never edit the `deploy` branch by hand: it is rebuilt from `main` on every push.
+- Don't edit files in Hostinger's File Manager either: the next deploy overwrites them. Change
   content in the CMS instead.
+- `public/.htaccess` forces HTTPS, redirects `michalpopowicz.com` to `www.michalpopowicz.com` (like
+  the old site), sets the 404 page and enables caching.
+- **Domain:** michalpopowicz.com is registered outside Hostinger. Point it at Hostinger at your
+  registrar: either change the nameservers to `ns1.dns-parking.com` and `ns2.dns-parking.com`, or set the
+  `A` record of `@` and `www` to the IP shown in hPanel. Remove the old records that point to Framer,
+  then enable free SSL in hPanel → **Security → SSL**. Cancel Framer once the site loads on your domain.
 
 ## 2. Edit content with the CMS
 
