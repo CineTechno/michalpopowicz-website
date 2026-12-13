@@ -1,0 +1,12 @@
+{
+  "title": "Hostinger AI Builder Bundle",
+  "client": "Hostinger",
+  "service": "Motion Graphics",
+  "description": "Product Launch Video for Hostinger",
+  "video": "https://www.youtube.com/watch?v=m-JTFdlO0T8",
+  "thumbnail": "",
+  "order": 20,
+  "featured": true,
+  "showOnRealizacje": true,
+  "showOnMotion": true
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Nasz czas - Grey Fruit",
+  "client": "Grey Fruit",
+  "service": "music video",
+  "description": "A music video I shot, directed and edited. Funds were obtained from the company Sii Poland as part fo their initiative to support their employees passions.  Shot on Red Epic.",
+  "video": "https://www.youtube.com/watch?v=XWX3GZmTaf4",
+  "thumbnail": "",
+  "order": 70,
+  "featured": true,
+  "showOnRealizacje": true,
+  "showOnMotion": false
+}

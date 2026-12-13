@@ -1,0 +1,47 @@
+{
+  "siteTitle": "Michal Popowicz - Video designer",
+  "siteDescription": "Welcome to my portfolio website. I'm a filmmaker and a motion designer with a strong technical background based in Warsaw.",
+  "siteUrl": "https://www.michalpopowicz.com",
+  "ogImage": "/uploads/og-image.png",
+  "logo": "/uploads/logo-mp.png",
+  "phone": "601838481",
+  "email": "popowiczmotion@gmail.com",
+  "city": "Warszawa",
+  "ctaLabel": "Darmowa konsultacja",
+  "ctaUrl": "/consult",
+  "phoneLabel": "Telefon",
+  "nav": [
+    { "label": "Home", "url": "/", "children": [] },
+    { "label": "Realizacje", "url": "/realizacje", "children": [] },
+    { "label": "Oferta", "url": "", "children": [
+      { "label": "Film Wizerunkowy", "url": "/wizerunek" },
+      { "label": "Youtube", "url": "/youtube" },
+      { "label": "Motion Graphics", "url": "/motion" }
+    ] },
+    { "label": "Kontakt", "url": "/kontakt", "children": [] }
+  ],
+  "footerColumns": [
+    { "title": "Na skróty", "links": [
+      { "label": "Strona główna", "url": "/" },
+      { "label": "Kontakt", "url": "/kontakt" },
+      { "label": "Realizacje", "url": "/realizacje" }
+    ] },
+    { "title": "Usługi", "links": [
+      { "label": "Film wizerunkowy", "url": "/wizerunek" },
+      { "label": "Motion Design", "url": "/motion" },
+      { "label": "Youtube", "url": "/youtube" }
+    ] }
+  ],
+  "clientsTitle": "Klienci:",
+  "clients": [
+    { "name": "Hostinger", "logo": "/uploads/client-hostinger.png" },
+    { "name": "Heinz", "logo": "/uploads/client-heinz.png" },
+    { "name": "Lech", "logo": "/uploads/client-lech.png" },
+    { "name": "Uniwersytet Warszawski", "logo": "/uploads/client-uw.png" },
+    { "name": "Pilsner Urquell", "logo": "/uploads/client-pilsner-urquell.png" },
+    { "name": "Okręgowa Izba Radców Prawnych", "logo": "/uploads/client-oirp.png" },
+    { "name": "Kozel", "logo": "/uploads/client-kozel.png" },
+    { "name": "Eska", "logo": "/uploads/client-eska.png" },
+    { "name": "Vox", "logo": "/uploads/client-vox.png" }
+  ]
+}

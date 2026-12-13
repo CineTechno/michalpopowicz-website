@@ -1,0 +1,12 @@
+{
+  "title": "Ocean Nieruchomości",
+  "client": "Ocean Nieruchomości",
+  "service": "Business Film",
+  "description": "Film promocyjny dla firmy Ocean Nieruchomości. Stworzyłem wideo od konceptu po post-produkcje.",
+  "video": "https://www.youtube.com/watch?v=F8Al4W9n_kI",
+  "thumbnail": "",
+  "order": 100,
+  "featured": true,
+  "showOnRealizacje": true,
+  "showOnMotion": false
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Mauricz - Probiotyk",
+  "client": "Mauricz",
+  "service": "Business video",
+  "description": "Podcast dla znanego polskiego dietetyka - nakręcony i zmontowany.",
+  "video": "https://www.youtube.com/watch?v=Mc7VjwalDRI",
+  "thumbnail": "",
+  "order": 110,
+  "featured": true,
+  "showOnRealizacje": true,
+  "showOnMotion": false
+}

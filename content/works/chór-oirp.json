@@ -1,0 +1,12 @@
+{
+  "title": "Chór OIRP",
+  "client": "OIRP",
+  "service": "Business Video",
+  "description": "Film promocyjny Chóru OIRP w Warszawie.",
+  "video": "https://www.youtube.com/watch?v=KP6f47Dsvck",
+  "thumbnail": "",
+  "order": 90,
+  "featured": true,
+  "showOnRealizacje": true,
+  "showOnMotion": false
+}

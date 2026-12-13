@@ -1,0 +1,12 @@
+{
+  "title": "Hostinger Agent Bundle",
+  "client": "Hostinger",
+  "service": "Motion Graphics",
+  "description": "Product Launch video for Hostinger Agent bundle",
+  "video": "https://www.youtube.com/watch?v=5z2BmX3fyn0",
+  "thumbnail": "",
+  "order": 10,
+  "featured": true,
+  "showOnRealizacje": true,
+  "showOnMotion": true
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Adomba",
+  "client": "Personal Project",
+  "service": "Narrative Short",
+  "description": "A narrative short I wrote, shot and directed.",
+  "video": "https://www.youtube.com/watch?v=Szu1a_ZWrwY",
+  "thumbnail": "",
+  "order": 190,
+  "featured": false,
+  "showOnRealizacje": true,
+  "showOnMotion": false
+}

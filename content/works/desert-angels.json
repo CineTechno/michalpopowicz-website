@@ -1,0 +1,12 @@
+{
+  "title": "Desert Angels",
+  "client": "Desert Angels",
+  "service": "Business Video",
+  "description": "Film z za kulis sesji zdjęciowej do nowej kolekcji bielizny Desert Angels w Dubaju.",
+  "video": "https://www.youtube.com/watch?v=yPSm8CkUd1A",
+  "thumbnail": "",
+  "order": 120,
+  "featured": true,
+  "showOnRealizacje": true,
+  "showOnMotion": false
+}

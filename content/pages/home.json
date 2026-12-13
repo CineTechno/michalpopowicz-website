@@ -1,0 +1,41 @@
+{
+  "seoTitle": "",
+  "heroVideo": "https://vimeo.com/834511113",
+  "heroImage": "",
+  "intro": {
+    "title": "Zwróć na siebie uwagę internetu",
+    "text": "Nowoczesna reklama nie opiera się już na drogich planach zdjęciowych. Wystarczą dobra strategia, mądre wykorzystanie dostępnych narzędzi i odpowiedni smak.",
+    "bullets": [
+      "Strategia dopasowana do Twojej branży",
+      "Produkcja treści od A do Z z użyciem AI",
+      "Kreacje pod performance na Meta i Youtube Ads"
+    ]
+  },
+  "showClients": true,
+  "servicesTitle": "Moje usługi",
+  "services": [
+    { "title": "Strategia i filmy wizerunkowe", "image": "/uploads/service-wizerunek.png", "url": "/wizerunek", "buttonLabel": "Zobacz",
+      "text": "Audyt obecnych działań i wypracowanie koncepcji filmów wizerunkowych – od pomysłu, poprzez scenariusz i realizację po plan dystrybucji. Dodajemy emocje i autentyczność, które budują zaufanie do Twojej marki." },
+    { "title": "Kanał Youtube i Shorts", "image": "/uploads/service-youtube.png", "url": "/youtube", "buttonLabel": "Zobacz",
+      "text": "Prowadzę kanały YouTube – opracowuję formaty, scenariusze, miniatury, montuję filmy i planuję publikacje. Na TikToka i Shorts tworzę krótkie, dynamiczne wideo (15–60 s) dopasowane do trendów i algorytmów." },
+    { "title": "Motion Graphics", "image": "/uploads/service-motion.png", "url": "/motion", "buttonLabel": "Zobacz",
+      "text": "Projektuję animacje 2D/3D, które nadają rytm Twoim treściom: intro/outro, lower thirds, przejścia, dynamiczną typografię i animowane infografiki. Przygotowuję krótkie formaty pod social media oraz dłuższe wersje na stronę i prezentacje." },
+    { "title": "Realizacja wideo z wydarzeń", "image": "/uploads/service-eventy.png", "url": "", "buttonLabel": "",
+      "text": "Filmuję konferencje, warsztaty, premiery, targi i wydarzenia firm. Dostarczam gotowe formaty do social mediów i stron internetowych – także w wersjach pionowych (shorts, reels), które skutecznie zwiększają zasięg wydarzenia." }
+  ],
+  "processTitle": "Jak działam?",
+  "processIntro": "Skuteczne wideo zaczyna się od celu. Usuwam „szum”, planuję mierzalny efekt i dowożę materiały, które realnie pracują na sprzedaż i zasięg.",
+  "steps": [
+    { "title": "Konsultacja i cel", "text": "Krótki brief i audyt obecności. Definiujemy odbiorcę, KPI (np. leady/CTR/czas oglądania), kanały i budżet. Dostajesz wstępny plan i harmonogram." },
+    { "title": "Pre‑produkcja", "text": "Wypracowujemy „big idea”, scenariusz i listę ujęć, przygotowujemy bohaterów oraz CTA. Od razu planuję formaty 16:9 / 1:1 / 9:16, napisy i miniatury." },
+    { "title": "Produkcja i wdrożenie", "text": "Realizacja zdjęć, montaż „hook‑first”, napisy i wersje pod social/ads. Publikacja z tytułami, opisami i UTM‑ami" }
+  ],
+  "about": {
+    "image": "/uploads/portrait-camera.jpg",
+    "title": "Kto za tym stoi?",
+    "text": "Filmowiec i strateg video marketingu. Realizowałem projekty w Dubaju, Londynie i Warszawie - od filmów wizerunkowych po kampanie sprzedażowe. Używam AI z pełną świadomością filmowca i profesjonalnego Motion designera.",
+    "title2": "Moje podejście:",
+    "text2": "Doskonale rozumiem co sprawia, że reklama osiąga zamierzone cele. Youtube, Meta ads czy ekran na festiwalu różnią się od siebie diametralnie. Zaprojektuje Twoją reklamę, które konwertują na każdych z tych platform."
+  },
+  "worksTitle": "Wybrane prace"
+}

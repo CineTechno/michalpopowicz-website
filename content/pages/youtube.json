@@ -1,0 +1,42 @@
+{
+  "seoTitle": "Kanał YouTube",
+  "hero": {
+    "title": "Kanał",
+    "titleImage": "/uploads/youtube-logo.png",
+    "video": "",
+    "image": "/uploads/youtube-hero.png",
+    "text": "**Prowadzę kanały YouTube od A do Z:** tworzę koncept i formaty, projektuję mini‑studio (oświetlenie, ustawienia kamery, dźwięk), przygotowuję oprawę graficzną, montaż i SEO filmu, a także opisy, rozdziały i klikające miniatury. Daję gotowe scenariusze i workflow nagrań, dzięki czemu nagrywasz sprawnie i samodzielnie.",
+    "bullets": []
+  },
+  "featuresTitle": "Co dostajesz w ramach usługi?",
+  "features": [
+    { "icon": "/uploads/icon-mail.png", "title": "Warsztat", "video": "", "text": "**Konsultacja startowa:** ustalamy cel programu i grupę docelową, formaty odcinków, częstotliwość publikacji, styl komunikacji oraz listę pierwszych tematów." },
+    { "icon": "/uploads/icon-chat.png", "title": "Setup studia", "video": "", "text": "Projektuję mini‑studio pod Twoją przestrzeń: ustawienia kamery, światła, dźwięk, tło i kadr. Daję szybki coaching występu przed kamerą (głos, tempo, „hook” na start), abyś brzmiał naturalnie i pewnie." },
+    { "icon": "/uploads/icon-gear.png", "title": "Montaż i oprawa", "video": "", "text": "Dynamiczny montaż z rytmem „hook‑first”, grafiki (lower‑thirds, call‑outy), muzyka na licencji, korekcja barwna oraz projekt klikalnych miniaturek. Otrzymujesz finalne wersje 16:9 + shorty 9:16/1:1." },
+    { "icon": "/uploads/icon-publish.png", "title": "Publikacja i wzrost", "video": "", "text": "Przygotowuję tytuły, opisy, rozdziały, tagi i ekrany końcowe oraz plan publikacji (kiedy i gdzie postować). Daję checklistę promocji: SEO YouTube, cross‑post na LI/Meta, shorty, newsletter, a także rekomendacje do płatnej dystrybucji." }
+  ],
+  "channelsTitle": "Jakie kanały prowadziłem?",
+  "channels": [
+    { "title": "Paweł Albrecht - 150 000+ subskrypcji", "scopeTitle": "Zakres działań:", "video": "https://www.youtube.com/watch?v=L9ICMrLedm0",
+      "items": ["Budowa i konfiguracja studia (oświetlenie, dźwięk, tło, setup kamer)", "Realizacja wideo: plan zdjęciowy, nagrania, montaż, korekcja kolorów i dźwięku", "Współtworzenie konceptów odcinków i pisanie scenariuszy", "Projektowanie miniaturek (thumbnaili) i optymalizacja pod CTR", "Publikacja i dystrybucja treści na YouTube i social media", "Optymalizacja tytułów, opisów i tagów pod SEO oraz analiza wyników (YouTube Analytics)"],
+      "images": ["/uploads/albrecht-1.png", "/uploads/albrecht-2.png", "/uploads/albrecht-3.png", "/uploads/albrecht-4.png"] },
+    { "title": "ESKA & Super Express", "scopeTitle": "Zakres działań:", "video": "https://www.youtube.com/watch?v=lKrs_xNESxM",
+      "items": ["Oprawa graficzna ścian LED.", "Aranżacja rekwizytów", "Ustawienie światła i ujęć kamery.", "Projektowanie loga, wzoru miniatur, elementów motion design."],
+      "images": ["/uploads/eska-1.png", "/uploads/eska-2.png", "/uploads/eska-3.png"] },
+    { "title": "Okręgowa Izba Radców Prawnych w Warszawie", "scopeTitle": "Zakres działań:", "video": "https://www.youtube.com/watch?v=BNnEc7QmAP8",
+      "items": ["Filmowanie i montaż", "Coaching przed kamerą", "Układanie scenariusza wypowiedzi", "Projekt elementów graficznych"],
+      "images": ["/uploads/oirp-1.png", "/uploads/oirp-2.png", "/uploads/oirp-3.png"] }
+  ],
+  "pricing": {
+    "eyebrow": "Oferta",
+    "title": "Przykładowy cennik",
+    "subtitle": "Wszystko, czego potrzebujesz, by założyć kanał Youtube",
+    "plans": [
+      { "name": "Starter", "price": "5000 zł", "priceNote": "+ vat", "highlighted": false, "buttonLabel": "Wybierz", "buttonUrl": "/consult", "items": [
+        "Konsultacja strategiczna i audyt potrzeb", "Ustalenie formatu programu", "Projekt studia", "Projekt ujęć i oświetlenia", "Realizacja nagrań 2 odcinków", "Udostępnienie sprzętu audio/video", "Montaż każdego odcinka", "Montaż 2 shortsów", "Projekt miniatur", "Opis odcinków pod SEO", "Przekazanie wersji do publikacji" ] }
+    ],
+    "extrasTitle": "Dodatkowo gwarantuję:",
+    "extras": ["**Pre-produkcja:** 7-10 dni", "**Montaż:** 2-4 dni /odcinek", "Każdy kolejny odcinek w atrakcyjnej cenie", "Samodzielność w nagrywaniu po pierwszym miesiącu", "Omawianie wyników kanału z pierwszego miesiąca"]
+  },
+  "worksTitle": "Wybrane projekty"
+}

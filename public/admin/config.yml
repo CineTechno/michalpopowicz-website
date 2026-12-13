@@ -1,0 +1,325 @@
+# Sveltia CMS configuration — https://sveltiacms.app/docs
+# Every save in the CMS creates a commit in the GitHub repository below;
+# your host (Cloudflare Pages / Netlify / GitHub Pages) then rebuilds the site automatically.
+
+backend:
+  name: github
+  repo: OWNER/REPO # <- replaced with your GitHub "username/repository"
+  branch: main
+  commit_messages:
+    create: "Create {{collection}} “{{slug}}”"
+    update: "Update {{collection}} “{{slug}}”"
+    delete: "Delete {{collection}} “{{slug}}”"
+    uploadMedia: "Upload “{{path}}”"
+    deleteMedia: "Delete “{{path}}”"
+
+site_url: https://www.michalpopowicz.com
+display_url: https://www.michalpopowicz.com
+logo:
+  src: /uploads/logo-mp.png
+
+media_folder: public/uploads
+public_folder: /uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+# ---------- reusable field groups ----------
+x-video-hint: &videoHint "Paste a YouTube or Vimeo link (e.g. https://www.youtube.com/watch?v=…) or a link to an .mp4 file."
+x-md-hint: &mdHint "Formatting: **bold**, *italic*, [link](https://…). Leave an empty line between paragraphs. Lines starting with “- ” become a bullet list."
+
+x-hero: &hero
+  - { name: title, label: Title, widget: string }
+  - { name: video, label: Video (right side / background), widget: string, required: false, hint: *videoHint }
+  - { name: image, label: Image (used when there is no video), widget: image, required: false }
+  - { name: text, label: Text, widget: text, hint: *mdHint }
+  - { name: bullets, label: Bullet points, widget: list, required: false }
+
+x-features: &features
+  label: Feature cards
+  name: features
+  widget: list
+  summary: "{{fields.title}}"
+  fields:
+    - { name: icon, label: Icon, widget: image, required: false }
+    - { name: title, label: Title, widget: string }
+    - { name: text, label: Text, widget: text, hint: *mdHint }
+    - { name: video, label: Video next to the card (Motion page only), widget: string, required: false, hint: *videoHint }
+
+x-pricing: &pricing
+  label: Pricing
+  name: pricing
+  widget: object
+  collapsed: true
+  fields:
+    - { name: eyebrow, label: Small label above title, widget: string, required: false }
+    - { name: title, label: Title, widget: string }
+    - { name: subtitle, label: Subtitle, widget: string, required: false }
+    - label: Plans
+      name: plans
+      widget: list
+      summary: "{{fields.name}} — {{fields.price}}"
+      fields:
+        - { name: name, label: Plan name, widget: string }
+        - { name: price, label: Price, widget: string, hint: "e.g. 4500 zł" }
+        - { name: priceNote, label: Price note, widget: string, required: false, default: "+ vat" }
+        - { name: highlighted, label: Highlight this plan, widget: boolean, default: false }
+        - { name: items, label: What's included, widget: list }
+        - { name: buttonLabel, label: Button label (optional), widget: string, required: false }
+        - { name: buttonUrl, label: Button link, widget: string, required: false }
+    - { name: extrasTitle, label: Extras title, widget: string, required: false }
+    - { name: extras, label: Extras list, widget: list, required: false }
+
+collections:
+  # ---------- portfolio ----------
+  - name: works
+    label: Projects (portfolio)
+    label_singular: Project
+    description: Every project gets its own page at /works/<slug>. Tick the checkboxes to choose where it appears.
+    folder: content/works
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: "{{title}}"
+    summary: "{{title}} · {{client}}"
+    sortable_fields: { fields: [order, title], default: { field: order, direction: ascending } }
+    editor: { preview: false }
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: client, label: Client, widget: string, required: false }
+      - { name: service, label: Service, widget: string, required: false }
+      - { name: description, label: Short description, widget: text, hint: *mdHint }
+      - { name: video, label: Video link, widget: string, required: false, hint: *videoHint }
+      - { name: videoFile, label: …or upload a video file (.mp4), widget: file, required: false, hint: "Overrides the link above. Keep files small (under ~50 MB) — YouTube/Vimeo links are better for long videos." }
+      - { name: thumbnail, label: Custom thumbnail, widget: image, required: false, hint: "Optional. By default the YouTube thumbnail is used." }
+      - { name: order, label: Order, widget: number, value_type: int, default: 500, hint: "Lower numbers appear first (10, 20, 30…)." }
+      - { name: featured, label: "Show in “Wybrane prace” (Home, Film wizerunkowy and YouTube pages)", widget: boolean, default: false }
+      - { name: showOnRealizacje, label: Show on Realizacje page, widget: boolean, default: true }
+      - { name: showOnMotion, label: Show on Motion Graphics page, widget: boolean, default: false }
+      - { name: body, label: Extra text on the project page, widget: text, required: false, hint: *mdHint }
+      - { name: gallery, label: Extra images on the project page, widget: list, required: false, field: { name: image, label: Image, widget: image } }
+      - { name: draft, label: Hidden (draft), widget: boolean, default: false, hint: "Hidden projects are not published anywhere." }
+
+  # ---------- pages ----------
+  - name: pages
+    label: Pages
+    editor: { preview: false }
+    files:
+      - name: home
+        label: Home
+        file: content/pages/home.json
+        fields:
+          - { name: seoTitle, label: Browser tab title (optional), widget: string, required: false }
+          - { name: heroVideo, label: Top background video, widget: string, required: false, hint: *videoHint }
+          - { name: heroImage, label: Top image (used if no video), widget: image, required: false }
+          - label: Intro
+            name: intro
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text, hint: *mdHint }
+              - { name: bullets, label: Bullet points, widget: list }
+          - { name: showClients, label: Show client logos, widget: boolean, default: true }
+          - { name: servicesTitle, label: Services title, widget: string }
+          - label: Services
+            name: services
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: image, label: Image, widget: image, required: false }
+              - { name: text, label: Text, widget: text }
+              - { name: url, label: Link, widget: string, required: false, hint: "e.g. /wizerunek — leave empty to hide the button" }
+              - { name: buttonLabel, label: Button label, widget: string, required: false, default: Zobacz }
+          - { name: processTitle, label: Process title, widget: string }
+          - { name: processIntro, label: Process intro, widget: text }
+          - label: Process steps
+            name: steps
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+          - label: About
+            name: about
+            widget: object
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - { name: title, label: Title 1, widget: string }
+              - { name: text, label: Text 1, widget: text, hint: *mdHint }
+              - { name: title2, label: Title 2, widget: string }
+              - { name: text2, label: Text 2, widget: text, hint: *mdHint }
+          - { name: worksTitle, label: Projects section title, widget: string }
+
+      - name: wizerunek
+        label: Film wizerunkowy
+        file: content/pages/wizerunek.json
+        fields:
+          - { name: seoTitle, label: Browser tab title, widget: string, required: false }
+          - { name: hero, label: Hero, widget: object, fields: *hero }
+          - { name: featuresTitle, label: Feature cards title, widget: string }
+          - *features
+          - label: Clients section
+            name: clients
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: heading, label: Heading, widget: string, hint: "Wrap words in <mark>…</mark> to make them red." }
+              - { name: text, label: Text, widget: text, hint: *mdHint }
+              - { name: images, label: Collage images (4), widget: list, field: { name: image, label: Image, widget: image } }
+          - label: “Film, który zdobywa klientów” section
+            name: film
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: image, label: Photo, widget: image }
+              - { name: text, label: Text, widget: text, hint: *mdHint }
+          - *pricing
+          - { name: worksTitle, label: Projects section title, widget: string }
+
+      - name: motion
+        label: Motion Graphics
+        file: content/pages/motion.json
+        fields:
+          - { name: seoTitle, label: Browser tab title, widget: string, required: false }
+          - { name: hero, label: Hero, widget: object, fields: *hero }
+          - { name: featuresTitle, label: Feature cards title, widget: string }
+          - *features
+          - { name: worksTitle, label: Projects section title, widget: string, hint: "Shows projects ticked “Show on Motion Graphics page”." }
+
+      - name: youtube
+        label: YouTube
+        file: content/pages/youtube.json
+        fields:
+          - { name: seoTitle, label: Browser tab title, widget: string, required: false }
+          - label: Hero
+            name: hero
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: titleImage, label: Logo next to title, widget: image, required: false }
+              - { name: video, label: Video, widget: string, required: false, hint: *videoHint }
+              - { name: image, label: Image (used when there is no video), widget: image, required: false }
+              - { name: text, label: Text, widget: text, hint: *mdHint }
+              - { name: bullets, label: Bullet points, widget: list, required: false }
+          - { name: featuresTitle, label: Feature cards title, widget: string }
+          - *features
+          - { name: channelsTitle, label: Channels title, widget: string }
+          - label: Channels
+            name: channels
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Name, widget: string }
+              - { name: scopeTitle, label: Scope label, widget: string, required: false, default: "Zakres działań:" }
+              - { name: items, label: Scope items, widget: list }
+              - { name: video, label: Video, widget: string, required: false, hint: *videoHint }
+              - { name: images, label: Images, widget: list, required: false, field: { name: image, label: Image, widget: image } }
+          - *pricing
+          - { name: worksTitle, label: Projects section title, widget: string }
+
+      - name: kontakt
+        label: Kontakt
+        file: content/pages/kontakt.json
+        fields:
+          - { name: seoTitle, label: Browser tab title, widget: string, required: false }
+          - label: Hero
+            name: hero
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: image, label: Photo, widget: image }
+              - { name: text, label: Text, widget: text, hint: *mdHint }
+              - { name: bullets, label: Bullet points, widget: list, required: false }
+          - label: About
+            name: about
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: image, label: Photo, widget: image }
+              - { name: text, label: Text, widget: text, hint: *mdHint }
+
+      - name: realizacje
+        label: Realizacje
+        file: content/pages/realizacje.json
+        fields:
+          - { name: seoTitle, label: Browser tab title, widget: string, required: false }
+          - { name: title, label: Title, widget: string, hint: "Projects ticked “Show on Realizacje page” are listed here." }
+
+      - name: consult
+        label: Darmowa konsultacja
+        file: content/pages/consult.json
+        fields:
+          - { name: seoTitle, label: Browser tab title, widget: string, required: false }
+          - { name: title, label: Title, widget: string }
+          - { name: text, label: Text, widget: text, required: false, hint: *mdHint }
+          - { name: calendlyUrl, label: Calendly link, widget: string }
+
+      - name: work
+        label: Project page labels
+        file: content/pages/work.json
+        fields:
+          - { name: descriptionLabel, label: “Description” label, widget: string }
+          - { name: clientLabel, label: “Client” label, widget: string }
+          - { name: serviceLabel, label: “Service” label, widget: string }
+          - { name: moreWorkTitle, label: “More work” title, widget: string }
+
+  # ---------- settings ----------
+  - name: settings
+    label: Site settings
+    editor: { preview: false }
+    files:
+      - name: settings
+        label: Contact, menu, footer & client logos
+        file: content/settings.json
+        fields:
+          - { name: siteTitle, label: Site title, widget: string }
+          - { name: siteDescription, label: Site description (Google), widget: text }
+          - { name: siteUrl, label: Site address, widget: string }
+          - { name: ogImage, label: Share image (Facebook/LinkedIn preview), widget: image }
+          - { name: logo, label: Logo, widget: image }
+          - { name: phone, label: Phone, widget: string }
+          - { name: email, label: E-mail, widget: string }
+          - { name: city, label: City, widget: string }
+          - { name: ctaLabel, label: Main button label, widget: string }
+          - { name: ctaUrl, label: Main button link, widget: string, hint: "e.g. /consult or a Calendly link" }
+          - { name: phoneLabel, label: Phone button label, widget: string }
+          - label: Menu
+            name: nav
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: url, label: Link, widget: string, required: false }
+              - label: Dropdown items
+                name: children
+                widget: list
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - { name: label, label: Label, widget: string }
+                  - { name: url, label: Link, widget: string }
+          - label: Footer columns
+            name: footerColumns
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - label: Links
+                name: links
+                widget: list
+                summary: "{{fields.label}}"
+                fields:
+                  - { name: label, label: Label, widget: string }
+                  - { name: url, label: Link, widget: string }
+          - { name: clientsTitle, label: Client logos title, widget: string }
+          - label: Client logos
+            name: clients
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: logo, label: Logo, widget: image }

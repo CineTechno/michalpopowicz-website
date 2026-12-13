@@ -1,0 +1,12 @@
+{
+  "title": "Heinz Beans",
+  "client": "Heinz",
+  "service": "3D Graphics",
+  "description": "Fun, little social media content I created for Heinz Poland.",
+  "video": "https://www.youtube.com/watch?v=HvbBEyarn0o",
+  "thumbnail": "",
+  "order": 280,
+  "featured": false,
+  "showOnRealizacje": false,
+  "showOnMotion": false
+}

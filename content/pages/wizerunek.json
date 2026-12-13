@@ -1,0 +1,44 @@
+{
+  "seoTitle": "Film wizerunkowy",
+  "hero": {
+    "title": "Autentyczny wizerunek",
+    "video": "https://vimeo.com/1136300869",
+    "image": "",
+    "text": "**Film wizerunkowy w dobie AI** musi wyróżniać się prawdziwym przekazem. Wideo to dziś najmocniejszy sposób budowania zaufania online. Klienci nie chcą już gładkich sloganów — chcą zobaczyć, kto za tym wszystkim stoi.",
+    "bullets": ["Angażujący scenariusz", "Profesjonalna produkcja", "Kreatywny montaż"]
+  },
+  "featuresTitle": "Co dostajesz w ramach usługi?",
+  "features": [
+    { "icon": "/uploads/icon-mail.png", "title": "Scenariusz", "video": "", "text": "Opieram się na wartościach Twojej marki i potrzebach klientów. Piszę językiem Twojej branży, nie tylko opowiadam o tym, co robisz, ale przede wszystkim — dlaczego to robisz." },
+    { "icon": "/uploads/icon-chat.png", "title": "Warsztat", "video": "", "text": "Poznaję Twoją markę, klientów i cel filmu. Rozmawiamy o odpowiednim stylu, muzyce, animacji. Ustalamy w jaki sposób przyciągnąć uwagę i jakie przekazać wartości." },
+    { "icon": "/uploads/icon-gear.png", "title": "Produkcja i montaż", "video": "", "text": "Realizuję nagrania według ustalonego planu, a w montażu stawiam na czytelną, unikalną historię; dodaję napisy, muzykę na licencji, korekcję barwną i miks audio. Masz rundy poprawek oraz bezpieczny backup materiałów." },
+    { "icon": "/uploads/icon-publish.png", "title": "Publikacja i formaty", "video": "", "text": "Dostarczam komplet wersji pod kanały: 16:9, 1:1 i 9:16 w kilku długościach, z napisami i miniaturami; mogę też zrobić upload na YouTube/LinkedIn/Meta/TikTok, przygotować tytuły, opisy, tagi i UTM." }
+  ],
+  "clients": {
+    "title": "Kim są moi klienci?",
+    "heading": "Największy efekt <mark>film wizerunkowy</mark> daje w małych i średnich firmach.",
+    "text": "To właśnie tam właściciel, zespół i wartości mają realne znaczenie — bo za ofertą stoją ludzie z pasją, którzy robią to, co naprawdę kochają. A klienci chcą wiedzieć, z kim współpracują — zobaczyć twarz, usłyszeć głos, poczuć szczerość.\n\nWspółpracuję z lokalnymi markami, rzemieślnikami, studiem jogi, przedsiębiorcami, artystami czy firmami usługowymi. Pomagam im uchwycić to, co wyróżnia ich na tle konkurencji: nie idealne dekoracje, ale prawdziwe intencje, podejście do klienta, sposób pracy.\n\nWspólnie tworzymy film, który nie tylko wygląda dobrze, ale też **czymś się staje** — zaproszeniem, wizytówką i obietnicą jakości.",
+    "images": ["/uploads/klienci-1.png", "/uploads/klienci-2.png", "/uploads/klienci-3.png", "/uploads/klienci-4.png"]
+  },
+  "film": {
+    "title": "Film, który zdobywa klientów",
+    "image": "/uploads/portrait-smile.jpg",
+    "text": "**Pracuję na styku planu filmowego i sprzedaży online.** Wiele lat spędzonych przy teledyskach i dokumentach przenoszę do video marketingu: umiem złapać uwagę w pierwszych 2 sekundach, poprowadzić widza przez klarowną historię i doprowadzić go do konkretnego CTA.\n\n**Co zyskasz**\n\n- Więcej zapytań i krótszy cykl decyzyjny: film od razu odpowiada na obiekcje, pokazuje ludzi i proces, buduje zaufanie „przed pierwszą rozmową”.\n- Wyróżnienie w nasyconej branży: nie tylko „ładne ujęcia”, ale też jasny powód, dlaczego wybrać właśnie Ciebie.\n- Pełny pakiet do sprzedaży i reklam: materiał główny + krótkie wersje 9:16/1:1/16:9, napisy, miniatury.\n- Wdrożenie i pomiar: publikacja z tytułami/opisami/UTM oraz 30 dni wsparcia w dystrybucji i optymalizacji."
+  },
+  "pricing": {
+    "eyebrow": "Oferta",
+    "title": "Przykładowy cennik",
+    "subtitle": "Wszystko, czego potrzebujesz, by rozwijać firmę szybciej",
+    "plans": [
+      { "name": "Starter", "price": "3000 zł", "priceNote": "+ vat", "highlighted": false, "buttonLabel": "", "buttonUrl": "", "items": [
+        "Konsultacja strategiczna i warsztat wstępny (60–90 min)", "Opracowanie prostego scenariusza", "1 dzień zdjęciowy (do 8 godz.)", "1 operator kamery + zestaw podstawowego oświetlenia", "Nagranie wypowiedzi na planie lub VO z banku lektorów", "Montaż filmu głównego do 60–90 s", "Muzyka z licencji royalty‑free (1 utwór)", "1 runda poprawek w montażu", "Podstawowe napisy końcowe i plansza z logo (statyczna)", "Backup materiałów przez 3 miesiące" ] },
+      { "name": "Business", "price": "4500 zł", "priceNote": "+ vat", "highlighted": true, "buttonLabel": "", "buttonUrl": "", "items": [
+        "Konsultacja strategiczna i warsztat wstępny (60–90 min)", "Plan ujęć + scenariusz + prosty storyboard", "1 dzień zdjęciowy (do 10 godz.)", "1 operator kamery + zestaw pełnego oświetlenia", "Nagranie kilku wypowiedzi na planie lub VO z banku lektorów", "Coaching przed kamerą", "Montaż filmu głównego 60–180 s", "Montaż 2x shorts do 20s", "Muzyka licencjonowana + efekty dźwiękowe z biblioteki", "3 rundy poprawek w montażu", "Animacja logo i motion design", "Backup i archiwizacja materiałów 6 miesięcy" ] },
+      { "name": "Cinema", "price": "7000 zł", "priceNote": "+ vat", "highlighted": false, "buttonLabel": "", "buttonUrl": "", "items": [
+        "Warsztat kreatywny (do 3 h)", "Storyboard / shotlist + moodboard + plan produkcyjny", "1 dzień zdjęciowy (do 10 godz.)", "Ekipa filmowa", "Kamera filmowa typu RED", "Nagranie wypowiedzi dwoma kamerami", "Reżyser prowadzący wywiady (do 4 osób) + coaching przed kamerą", "Make‑up/styling podstawowy dla 2–3 osób na planie", "Oświetlenie filmowe (LED/softbox), grip, slider/gimbal", "Montaż wersji głównej 90–150 s + wersja 30 s (paid ads)", "Licencja na muzykę premium/stock PRO", "3 rundy poprawek w montażu", "Zaawansowany motion design (grafiki ekranowe, mapki, wykresy, lower‑thirds)", "Backup i archiwizacja materiałów 6 miesięcy" ] }
+    ],
+    "extrasTitle": "",
+    "extras": []
+  },
+  "worksTitle": "Selected projects"
+}

@@ -1,0 +1,18 @@
+{
+  "seoTitle": "Motion Graphics",
+  "hero": {
+    "title": "Motion design, który robi różnicę",
+    "video": "https://vimeo.com/834515149",
+    "image": "",
+    "text": "**Nowoczesny motion design, który przyciąga uwagę, wzmacnia markę i realnie napędza marketing. Projektuję pod KPI: wzrost watch time, CTR i konwersji w kampaniach.**",
+    "bullets": ["Spójny design dla Twojej marki", "Kreacje do Performance Meta i YouTube Ads", "AI Gen Video & UGC"]
+  },
+  "featuresTitle": "Co mogę dla Ciebie zrobić",
+  "features": [
+    { "icon": "/uploads/icon-launch.png", "title": "Product launch", "video": "https://www.youtube.com/watch?v=RbX4jPDgoPE", "text": "Masz produkt, o którym nikt jeszcze nie słyszał, i datę premiery. Tworzę wideo, które w 30 sekund pokazuje, co robi i dlaczego warto - od animacji interfejsu i demo funkcji, po reklamy, które ściągną twoich klientów." },
+    { "icon": "/uploads/icon-ads.png", "title": "Kreacje do Meta Ads, Google Ads", "video": "https://www.youtube.com/watch?v=n9In2mRFHSg", "text": "Kreacje pod cel kampanii, sceny i bohaterów generuję z pomocą AI, więc dostajesz więcej wariantów hooków i formatów, a budżet idzie na animację, nie na produkcję." },
+    { "icon": "/uploads/icon-event.png", "title": "Oprawa do wydarzeń na żywo i online", "video": "https://www.youtube.com/watch?v=SK_0LT2yXoI", "text": "Projektuję pełną oprawę: intro, lower thirds, tła, plansze i animacje przejść. Dostarczam wersje pod ekran główny, stream i social media, w kilku rozdzielczościach." },
+    { "icon": "/uploads/icon-3d.png", "title": "Grafika 3D", "video": "https://www.youtube.com/watch?v=SVi5GOFJv9Y", "text": "Modeluję i animuję produkty, packshoty oraz krótkie sekwencje 3D w Cinema 4D. Zapewniam oświetlenie, materiały, symulacje i render w formatach pod web, social i broadcast." }
+  ],
+  "worksTitle": "Wybrane prace"
+}
