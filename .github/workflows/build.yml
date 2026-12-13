@@ -35,7 +35,8 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: deploy
           publish_dir: ./dist
-          force_orphan: true
+          # Keep history linear so Hostinger can fast-forward (git pull) to each new build.
+          force_orphan: false
           enable_jekyll: true
           user_name: github-actions[bot]
           user_email: 41898282+github-actions[bot]@users.noreply.github.com
