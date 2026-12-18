@@ -46,6 +46,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) video.pause();
     // If the browser blocked autoplay (e.g. low-power mode), show the play button state.
     setTimeout(sync, 1000);
+    // Briefly show the controls on load so visitors know they're there.
+    box.classList.add('controls-hint');
+    setTimeout(() => box.classList.remove('controls-hint'), 3000);
     sync();
   });
 
