@@ -71,6 +71,9 @@ Open `https://www.michalpopowicz.com/admin/` (or `https://<project>.pages.dev/ad
 | Change prices | **Pages** → Film wizerunkowy / YouTube → **Pricing** |
 | Phone, e-mail, menu, client logos | **Site settings** |
 
+**Showreel controls:** uploaded showreels play muted by default, with pause/play and sound on/off
+buttons in the corner. The sound button appears only when the video has a sound track.
+
 **Fastest showreels:** a video uploaded as an `.mp4` file plays from your own server and starts
 almost instantly, while Vimeo/YouTube players take a few seconds to load. Download the original from
 Vimeo (Vimeo → video → Download) and upload it in the **…or upload the showreel file** field. On

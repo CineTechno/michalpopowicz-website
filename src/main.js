@@ -25,6 +25,30 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Showreel controls: play/pause and sound on/off (sound is off by default).
+  document.querySelectorAll('video.showreel').forEach((video) => {
+    const box = video.parentElement;
+    const playBtn = box.querySelector('.vc-play');
+    const soundBtn = box.querySelector('.vc-sound');
+    const sync = () => {
+      box.classList.toggle('is-paused', video.paused);
+      box.classList.toggle('is-unmuted', !video.muted);
+      playBtn?.setAttribute('aria-label', video.paused ? 'Odtwórz wideo' : 'Zatrzymaj wideo');
+      soundBtn?.setAttribute('aria-label', video.muted ? 'Włącz dźwięk' : 'Wyłącz dźwięk');
+    };
+    ['play', 'pause', 'volumechange'].forEach((type) => video.addEventListener(type, sync));
+    playBtn?.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
+    soundBtn?.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (!video.muted && video.paused) video.play();
+    });
+    // Respect "reduce motion": don't autoplay, let the visitor start it.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) video.pause();
+    // If the browser blocked autoplay (e.g. low-power mode), show the play button state.
+    setTimeout(sync, 1000);
+    sync();
+  });
+
   // Background showreels: keep the still frame visible until the player is really playing,
   // so visitors never stare at a black box while Vimeo/YouTube loads.
   const reveal = (iframe) => iframe.classList.add('is-playing');

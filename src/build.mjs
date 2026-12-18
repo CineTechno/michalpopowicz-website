@@ -2,6 +2,7 @@
 // Reads JSON from content/, renders HTML into dist/. No dependencies.
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -105,8 +106,37 @@ function backgroundVideo(url, image = '') {
     return `${posterImg}<iframe class="bg-media bg-player" data-player="youtube" src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&loop=1&playlist=${v.id}&controls=0&rel=0&playsinline=1&modestbranding=1" allow="autoplay" title="Wideo w tle"></iframe>`;
   }
   // Self-hosted file: fastest option. The browser starts playing while it downloads.
-  return `<video class="bg-media" src="${esc(v.src)}" ${poster ? `poster="${esc(poster)}"` : ''} autoplay muted loop playsinline preload="auto"></video>`;
+  // Starts muted (browsers only autoplay muted video); visitors can pause it and turn the sound on.
+  return `<video class="bg-media showreel" src="${esc(v.src)}" ${poster ? `poster="${esc(poster)}"` : ''} autoplay muted loop playsinline preload="auto"></video>
+  <div class="video-controls">
+    <button type="button" class="vc-btn vc-play" aria-label="Zatrzymaj wideo">${pauseIcon}${playIcon}</button>
+    ${hasAudio(v.src) ? `<button type="button" class="vc-btn vc-sound" aria-label="Włącz dźwięk">${mutedIcon}${soundIcon}</button>` : ''}
+  </div>`;
 }
+
+// Whether an uploaded video has a sound track (the sound button is only shown when it does).
+// Needs ffprobe; without it we assume there is sound.
+const audioCache = new Map();
+function hasAudio(src) {
+  if (!src.startsWith('/uploads/')) return true;
+  if (!audioCache.has(src)) {
+    let result = true;
+    try {
+      const out = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', path.join(ROOT, 'public', decodeURIComponent(src))], { encoding: 'utf8' });
+      result = out.trim() !== '';
+    } catch {
+      // ffprobe missing or file unreadable
+    }
+    audioCache.set(src, result);
+  }
+  return audioCache.get(src);
+}
+
+const svg = (cls, d) => `<svg class="${cls}" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${d}</svg>`;
+const pauseIcon = svg('i-pause', '<path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/>');
+const playIcon = svg('i-play', '<path d="M8 5v14l11-7z" fill="currentColor"/>');
+const mutedIcon = svg('i-muted', '<path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>');
+const soundIcon = svg('i-sound', '<path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>');
 
 const arrowIcon = `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const phoneIcon = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
