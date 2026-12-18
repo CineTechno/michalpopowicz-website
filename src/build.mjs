@@ -2,6 +2,7 @@
 // Reads JSON from content/, renders HTML into dist/. No dependencies.
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -218,6 +219,15 @@ function footer() {
   </footer>`;
 }
 
+// Changes whenever the file changes, so browsers fetch the new version instead of a cached one.
+const assetVersions = new Map();
+function assetVersion(file) {
+  if (!assetVersions.has(file)) {
+    assetVersions.set(file, crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'src', file))).digest('hex').slice(0, 8));
+  }
+  return assetVersions.get(file);
+}
+
 function layout({ title, description, url, body, bodyClass = '' }) {
   const fullTitle = title ? `${title} | Michał Popowicz` : settings.siteTitle;
   const desc = description || settings.siteDescription;
@@ -245,8 +255,8 @@ ${body.includes('player.vimeo.com') ? `<link rel="preconnect" href="https://play
 <link rel="preconnect" href="https://vod-adaptive-ak.vimeocdn.com">` : ''}
 ${body.includes('i.ytimg.com') ? '<link rel="preconnect" href="https://i.ytimg.com">' : ''}
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
-<script src="/main.js" defer></script>
+<link rel="stylesheet" href="/styles.css?v=${assetVersion('styles.css')}">
+<script src="/main.js?v=${assetVersion('main.js')}" defer></script>
 </head>
 <body class="${bodyClass}">
 ${header(url)}
