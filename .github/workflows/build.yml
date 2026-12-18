@@ -26,6 +26,10 @@ jobs:
         with:
           node-version: 20
 
+      # ffprobe/ffmpeg: detect whether showreels have sound, and compress uploaded videos
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+
       - name: Build
         run: npm run build
 
