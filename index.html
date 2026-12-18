@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="bb0301d">
+<meta name="build" content="ec16cb5">
 <title>Michal Popowicz - Video designer</title>
 <meta name="description" content="Welcome to my portfolio website. I'm a filmmaker and a motion designer with a strong technical background based in Warsaw.">
 <link rel="canonical" href="https://www.michalpopowicz.com/">
@@ -15,10 +15,7 @@
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://player.vimeo.com">
-<link rel="preconnect" href="https://i.vimeocdn.com">
-<link rel="preconnect" href="https://f.vimeocdn.com">
-<link rel="preconnect" href="https://vod-adaptive-ak.vimeocdn.com">
+
 <link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
@@ -38,7 +35,11 @@
   </header>
 <main>
 
-  <section class="home-hero"><img class="bg-media bg-poster" src="https://i.vimeocdn.com/video/1681412756-89e3bbdc1e461bb5a9bb35135efabf2ee2c80cf77e0f09fe3606493d957b399a-d_1280?region=us" alt="" fetchpriority="high"><iframe class="bg-media bg-player" data-player="vimeo" src="https://player.vimeo.com/video/834511113?background=1&autoplay=1&loop=1&muted=1&autopause=0&dnt=1" allow="autoplay; fullscreen" title="Wideo w tle"></iframe></section>
+  <section class="home-hero"><video class="bg-media showreel" src="/uploads/showreel-home.mp4" poster="/uploads/showreel-home-poster.webp" autoplay muted loop playsinline preload="auto"></video>
+  <div class="video-controls">
+    <button type="button" class="vc-btn vc-play" aria-label="Zatrzymaj wideo"><svg class="i-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+    <button type="button" class="vc-btn vc-sound" aria-label="Włącz dźwięk"><svg class="i-muted" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-sound" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div></section>
   <section class="section-red intro">
     <div class="container narrow">
       <h1 class="display-l">Zwróć na siebie uwagę internetu</h1>
